@@ -1,0 +1,59 @@
+
+= Sgvizler 0.6 Setup =
+
+To set up Sgvizler on your own site you will need to include a few
+javascripts to your pages and configure Sgvizler to fit your SPARQL
+endpoints and dataset.
+
+To include the Sgvizler script, either
+
+ - use cdnjs (not yet available, #39),
+
+ - [wiki:Sgvizler/0.6#Downloads download] and run a local copy,
+
+ - or use one of the following URI (probably slow): 
+
+  http://beta.data2000.no/sgvizler/release/0.6/sgvizler.js
+
+  http://beta.data2000.no/sgvizler/release/0.6/sgvizler.min.js
+
+Your Sgvizler instance is then best configured by a series of
+functions defined on the `sgvizler` object, setting the default
+endpoint, default chart, default chart size and so on; see the
+documentation for the complete list:
+http://doc.data2000.no/sgvizler/0.6/classes/sgvizler.html, an example
+showing how Sgvizler is set up for this site is given below.
+
+Note that settings given for specific HTML containers or on a `Query`
+object instance, as explained in [wiki:Sgvizler/0.6/Using], overrides
+the configuration on the `sgvizler` object.
+
+Sgvizler requires also:
+ [https://developers.google.com/chart/interactive/docs/reference Google Visualization API]::
+   Includes many chart types and the `DataTable` object, which is the
+ input to the visualization functions and a handy object for
+ manipulating the result set.  
+ [http://jquery.com jQuery]::
+   Used for communicating with the endpoint and to manipulate the DOM.
+
+These scripts can be imported the regular manner for HTML pages, see
+the example below.
+
+
+== Example ==
+
+=== !JavaScript loading ===
+
+The listing below is the way that the different javascripts are loaded on
+this site of the purpose of setting up Sgvizler. The two first scripts
+in the listing are jQuery and the Google javascript API. The third is
+the trunk version of Sgvizler.
+
+{{{
+#!text/html
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery/1.9.0/jquery.js"></script>
+<script type="text/javascript" src="https://www.google.com/jsapi"></script>
+<script type="text/javascript" src="http://beta.data2000.no/sgvizler/release/0.6/sgvizler.js"></script>
+}}}
+
+

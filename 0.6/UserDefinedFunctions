@@ -1,0 +1,53 @@
+
+= Sgvizler 0.6 User Defined Functions =
+
+Sgvizler is built to be extended by user-defined functions.
+
+To create your Sgvizler enabled function use the function `sgvizler.chartsAdd`, see the [doc:0.6/classes/sgvizler.html documentation]. This function makes your visualization function inherit functions the "super"-object `sgvizler.Chart`[[FootNote(`sgvizler.Chart` contains a constructor and listener functions. The constructor takes the element to where each chart instance will be put.)]]. It has four input parameters:
+
+ 1. `module`: the javascript namespace to where the function to be
+ created belongs, e.g., `MyOwnNamespace`
+ 2. `name`: the name of the function, e.g., `HelloWorld`
+ 3. `draw`: the draw function, i.e., the function that does all the work. This function should take two arguments: `function (datatable, chartOpt)`, where `data` is a Google !DataTable object and `chartOpt` is an object of options for the chart function.
+ 4. `dependencies`: an object of dependencies that that function requires, typically external javascript libraries. The variable names of the object must be a function name that is contained in the javascript to be loaded. 
+
+== Example  ==
+
+Hello World example, displays a table where all cells contain as default `Hello World`. 
+
+More "real" examples are found in source:trunk/src/visualization/ .
+
+
+=== Chart function ===
+
+[[Include(source:trunk/example.js/MyOwnNamespace.HelloWorld.js, text/javascript)]]
+
+=== Result ===
+
+The result of the following HTML ...
+
+{{{
+#!text/html
+<script 
+     type="text/javascript" 
+     src="http://beta.data2000.no/sgvizler/trunk/example.js/MyOwnNamespace.HelloWorld.js">
+</script>
+<table id="example" style="border: 1px solid brown;"
+     data-sgvizler-query="SELECT * { ?s ?p ?o } LIMIT 4"
+     data-sgvizler-chart="MyOwnNamespace.HelloWorld"
+     data-sgvizler-chart-options="word=Hi World">
+</table>
+}}}
+
+... is this:
+
+{{{
+#!html
+<script type="text/javascript" src="http://beta.data2000.no/sgvizler/trunk/example.js/MyOwnNamespace.HelloWorld.js"></script>
+
+<table id="example" style="border: 1px solid brown;"
+     data-sgvizler-query="SELECT * { ?s ?p ?o } LIMIT 4"
+     data-sgvizler-chart="MyOwnNamespace.HelloWorld"
+     data-sgvizler-chart-options="word=Hi World"></table>
+}}}
+
